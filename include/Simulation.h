@@ -1,0 +1,13 @@
+//
+// Created by Plokiu on 11/19/2026.
+//
+
+#ifndef BATTLE_KINGDOM_PROJECT_SIMULATION_H
+#define BATTLE_KINGDOM_PROJECT_SIMULATION_H
+
+
+class Simulation {
+};
+
+
+#endif //BATTLE_KINGDOM_PROJECT_SIMULATION_H
