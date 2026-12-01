@@ -6,7 +6,7 @@
 #define BATTLE_KINGDOM_PROJECT_SIMULATION_H
 
 
-class Simulation {
+class simulation {
 };
 
 
