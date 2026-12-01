@@ -1,5 +1,15 @@
-//
-// Created by Plokiu on 11/28/2026.
-//
 
-#include "../include/item.h"
+#include "Item.h"
+
+// Constructor
+Item::Item(const std::string& name)
+    : name(name)
+{
+}
+
+// Return the item's name
+std::string Item::getName() const
+{
+    return name;
+}
+
