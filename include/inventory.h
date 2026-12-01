@@ -1,0 +1,13 @@
+//
+// Created by Plokiu on 11/28/2026.
+//
+
+#ifndef BATTLE_KINGDOM_PROJECT_INVENTORY_H
+#define BATTLE_KINGDOM_PROJECT_INVENTORY_H
+
+
+class inventory {
+};
+
+
+#endif //BATTLE_KINGDOM_PROJECT_INVENTORY_H
