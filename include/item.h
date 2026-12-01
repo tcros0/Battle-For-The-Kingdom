@@ -1,13 +1,25 @@
-//
-// Created by Plokiu on 11/28/2026.
-//
 
-#ifndef BATTLE_KINGDOM_PROJECT_ITEM_H
-#define BATTLE_KINGDOM_PROJECT_ITEM_H
+#ifndef ITEM_H
+#define ITEM_H
 
+#include <string>
 
-class item {
+class Character;
+
+class Item
+{
+private:
+    std::string name;
+
+public:
+    Item(const std::string& name);
+
+    virtual ~Item() = default;
+
+    std::string getName() const;
+
+    virtual bool use(Character& target) = 0;
 };
 
+#endif
 
-#endif //BATTLE_KINGDOM_PROJECT_ITEM_H
