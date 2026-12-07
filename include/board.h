@@ -1,12 +1,30 @@
-//
-// Created by Plokiu on 11/28/2026.
-//
-
 #ifndef BATTLE_KINGDOM_PROJECT_BOARD_H
 #define BATTLE_KINGDOM_PROJECT_BOARD_H
+#include<vector>
+#include "position.h"
+#include<iostream>
+#include<string>
+#include<iomanip>
+#include<memory>
 
+const int SIZE = 8;
 
 class board {
+private:
+    std::vector<std::vector<char>> map[SIZE][SIZE] = {};
+
+public:
+
+    board();
+    ~board();
+
+    void initializeBoard();
+    void displayBoard();
+    bool isInBoard(position Position);
+    bool isOccupied(position Position);
+    
+
+
 };
 
 
