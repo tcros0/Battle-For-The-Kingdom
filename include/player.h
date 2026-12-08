@@ -12,6 +12,8 @@ private:
 
 public:
     Player(int id);
+    
+    void addCharacter(std::shared_ptr<Character> character);
 
     int getPlayerId() const;
 
