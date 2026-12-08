@@ -1,29 +1,40 @@
 #ifndef CHARACTER_H
 #define CHARACTER_H
 #include <string>
-
+#include "position.h"
+#include <iostream>
+#include <iomanip>
 
 class character {
 private:
     int charType = 0; // 1 = warrior 2 = mage 3 = archer
     std::string name;
+    int Id{};
     int health{};
     int attackDam{};
     int movementRange{};
     int attackRange{};
+    int maxHealth{};
+    position Position{};
+
 
 
 public:
 
     character();
-    character(int charType, std::string name, int health, int attackDam, int movementRange, int attackRange);
+    character(int charType, std::string name, int Id, int health, int attackDam, int movementRange, int attackRange, const position& Position);
     ~character();
 
     void characterSetType(int num);
     int getHealth();
-    int getAttackDam();
+    void setHealth(int health);
+    virtual int getAttackDam();
     int getMovementRange();
     int getAttackRange();
+
+    virtual void takeDamage(int damage);
+
+    int getMaxHealth();
 
 
 };
