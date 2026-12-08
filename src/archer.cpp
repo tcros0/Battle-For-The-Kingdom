@@ -1,5 +1,31 @@
-//
-// Created by Plokiu on 11/28/2026.
-//
-
 #include "../include/archer.h"
+
+archer::archer(){};
+archer::archer(int Id, const position& Position): character(2, "Archer", Id, MAX_HEALTH, ATTACK_DAMAGE,MOVEMENT_RANGE, ATTACK_RANGE, Position),
+powerShot(false)
+{
+}
+
+archer::~archer(){};
+
+void archer::setPowerShot() {
+    if (powerShot) {
+        powerShot = false;
+    }
+    else {
+        powerShot = true;
+    }
+}
+
+int archer::getAttackDam() {
+    if (powerShot) {
+        return 35;
+    }
+
+    return ATTACK_DAMAGE;
+
+}
+
+char archer::getSymbol() {
+    return SYMBOL;
+}

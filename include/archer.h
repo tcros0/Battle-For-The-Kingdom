@@ -1,12 +1,26 @@
-//
-// Created by Plokiu on 11/28/2026.
-//
-
 #ifndef BATTLE_KINGDOM_PROJECT_ARCHER_H
 #define BATTLE_KINGDOM_PROJECT_ARCHER_H
+#include "character.h"
 
+class archer : public character {
+private:
+    static constexpr int MAX_HEALTH = 70;
+    static constexpr int ATTACK_DAMAGE = 20;
+    static constexpr int MOVEMENT_RANGE = 3;
+    static constexpr int ATTACK_RANGE = 3;
 
-class archer {
+    static const char SYMBOL= 'A';
+
+    bool powerShot;
+
+public:
+    archer();
+    archer(int Id, const position& Position);
+    void setPowerShot();
+    int getAttackDam() override;
+    char getSymbol();
+    ~archer();
+
 };
 
 

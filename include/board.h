@@ -7,10 +7,12 @@
 #include<iomanip>
 #include<memory>
 
-const int SIZE = 8;
+
 
 class board {
+    static const int SIZE = 8;
 private:
+
     std::vector<std::vector<char>> map[SIZE][SIZE] = {};
 
 public:

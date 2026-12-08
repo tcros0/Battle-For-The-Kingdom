@@ -1,5 +1,35 @@
-//
-// Created by Plokiu on 11/28/2026.
-//
-
 #include "../include/warrior.h"
+
+warrior::warrior() {}
+
+warrior::warrior(int ownerId, const position& Position)
+    : character(1, "Warrior", ownerId, MAX_HEALTH, ATTACK_DAMAGE, MOVEMENT_RANGE, ATTACK_RANGE, Position),
+      shield(false)
+{
+}
+
+
+void warrior::takeDamage(int damage) {
+    if (shield) {
+        setHealth(getHealth() - (damage/2));
+        shield = false;
+    }
+    else {
+        setHealth(getHealth() - damage);
+    }
+}
+
+char warrior::getSymbol() {
+    return SYMBOL;
+}
+
+void warrior::Shield() {
+    if (shield == true) {
+        shield = false;
+    }
+    else {
+        shield = true;
+    }
+}
+
+warrior::~warrior() {}
