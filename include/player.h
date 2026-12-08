@@ -1,13 +1,26 @@
-//
-// Created by Plokiu on 11/28/2026.
-//
+#ifndef PLAYER_H
+#define PLAYER_H
 
-#ifndef BATTLE_KINGDOM_PROJECT_PLAYER_H
-#define BATTLE_KINGDOM_PROJECT_PLAYER_H
+#include <vector>
+#include <memory>
+#include "Character.h"
 
+class Player {
+private:
+    int playerId;
+    std::vector<std::shared_ptr<Character>> characters;
 
-class player {
+public:
+    Player(int id);
+
+    int getPlayerId() const;
+
+    const std::vector<std::shared_ptr<Character>>&
+    getCharacters() const;
+
+    std::shared_ptr<Character> selectCharacter(int choice);
+
+    bool hasAliveCharacters() const;
 };
 
-
-#endif //BATTLE_KINGDOM_PROJECT_PLAYER_H
+#endif
