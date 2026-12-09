@@ -1,4 +1,5 @@
 #include "character.h"
+#include <random>
 
 character::character() {
     charType = 0;
@@ -21,6 +22,7 @@ character::character(int charType, std::string name, int Id, int health, int att
     this->attackRange = attackRange;
     this->Position = Position;
     this->maxHealth = health;
+
 }
 
 character::~character() {}
