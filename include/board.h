@@ -13,7 +13,7 @@ class board {
     static const int SIZE = 8;
 private:
 
-    std::vector<std::vector<char>> map[SIZE][SIZE] = {};
+    std::vector<std::vector<char>> map;
 
 public:
 
@@ -24,6 +24,7 @@ public:
     void displayBoard();
     bool isInBoard(position Position);
     bool isOccupied(position Position);
+    void addCharacter(position Position, char symbol);
     
 
 
