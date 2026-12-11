@@ -55,6 +55,14 @@ void character::takeDamage(int damage) {
     health -= damage;
 }
 
+char character:: getSymbol() {
+    return ' ';
+}
+
 int character::getMaxHealth() {
     return maxHealth;
+}
+
+position character::getPosition(){
+    return Position;
 }

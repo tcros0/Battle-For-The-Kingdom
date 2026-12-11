@@ -23,7 +23,7 @@ public:
     //in simulation checks if this true and calls it to change it to false
     void takeDamage(int damage) override;
     void specialAbility();
-    char getSymbol();
+    char getSymbol() override;
 
 
 };
