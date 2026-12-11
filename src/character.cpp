@@ -66,3 +66,8 @@ int character::getMaxHealth() {
 position character::getPosition(){
     return Position;
 }
+
+void character::setPosition(int x, int y) {
+    Position.setXPosition(x);
+    Position.setYPosition(y);
+}
