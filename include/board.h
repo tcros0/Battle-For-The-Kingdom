@@ -24,6 +24,7 @@ public:
     void initializeBoard(std::vector<std::unique_ptr<character>>& player1,std::vector<std::unique_ptr<character>>& player2);
     void displayBoard();
     bool isInBoard(position Position);
+    bool isInBoard(int x, int y);
     bool isOccupied(position Position);
     void addCharacter(position Position, char symbol);
     

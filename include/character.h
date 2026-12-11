@@ -39,6 +39,7 @@ public:
 
     int getMaxHealth();
 
+    void setPosition(int x, int y);
 
 };
 
