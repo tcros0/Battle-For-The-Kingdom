@@ -19,7 +19,7 @@ public:
     ~mage();
 
     void setHeal();
-    char getSymbol();
+    char getSymbol() override;
     void healCharacter(character& character);
 };
 

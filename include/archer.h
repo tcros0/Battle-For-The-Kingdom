@@ -18,7 +18,7 @@ public:
     archer(int Id, const position& Position);
     void setPowerShot();
     int getAttackDam() override;
-    char getSymbol();
+    char getSymbol() override;
     ~archer();
 
 };

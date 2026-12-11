@@ -6,7 +6,7 @@
 #include <iomanip>
 
 class character {
-private:
+protected:
     int charType = 0; // 1 = warrior 2 = mage 3 = archer
     std::string name;
     int Id{};
@@ -23,7 +23,7 @@ public:
 
     character();
     character(int charType, std::string name, int Id, int health, int attackDam, int movementRange, int attackRange, const position& Position);
-    ~character();
+    virtual ~character();
 
     void characterSetType(int num);
     int getHealth();
@@ -31,6 +31,9 @@ public:
     virtual int getAttackDam();
     int getMovementRange();
     int getAttackRange();
+    virtual char getSymbol();
+
+    position getPosition();
 
     virtual void takeDamage(int damage);
 

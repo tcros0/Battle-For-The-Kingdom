@@ -2,6 +2,7 @@
 #define BATTLE_KINGDOM_PROJECT_BOARD_H
 #include<vector>
 #include "position.h"
+#include "character.h"
 #include<iostream>
 #include<string>
 #include<iomanip>
@@ -20,7 +21,7 @@ public:
     board();
     ~board();
 
-    void initializeBoard();
+    void initializeBoard(std::vector<std::unique_ptr<character>>& player1,std::vector<std::unique_ptr<character>>& player2);
     void displayBoard();
     bool isInBoard(position Position);
     bool isOccupied(position Position);

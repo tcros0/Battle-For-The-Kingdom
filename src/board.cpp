@@ -1,16 +1,26 @@
 #include "../include/board.h"
 
-board::board() {
-    initializeBoard();
-}
+board::board() {}
 board::~board() {}
 
 
-void board:: initializeBoard() {
+void board:: initializeBoard(std::vector<std::unique_ptr<character>>& player1,std::vector<std::unique_ptr<character>>& player2) {
     map.assign(SIZE, std::vector<char>(SIZE, '.'));
 
     map[2][3] = 'X';
     map[4][4] = 'X';
+
+    //initialize player 1 characters
+    for (int i = 0; i <player1.size(); i++) {
+        position pos = player1[i]->getPosition();
+        map[pos.getXPosition()][pos.getYPosition()] = player1[i]->getSymbol();
+    }
+
+    //initialize player 2 characters
+    for (int i = 0; i<player2.size(); i++) {
+        position pos = player2[i]->getPosition();
+        map[pos.getXPosition()][pos.getYPosition()] = player2[i]->getSymbol();
+    }
 }
 
 void board::displayBoard(){
