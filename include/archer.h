@@ -9,7 +9,8 @@ private:
     static constexpr int MOVEMENT_RANGE = 3;
     static constexpr int ATTACK_RANGE = 3;
 
-    static const char SYMBOL= 'A';
+    static const char SYMBOL1= 'A';
+    static const char SYMBOL2= 'a';
 
     bool powerShot;
 
@@ -18,7 +19,7 @@ public:
     archer(int Id, const position& Position);
     void setPowerShot();
     int getAttackDam() override;
-    char getSymbol() override;
+    char getSymbol(int num) override;
     ~archer();
 
     void setAbility() override;

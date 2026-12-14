@@ -11,7 +11,8 @@ private:
     static constexpr int MOVEMENT_RANGE = 2;
     static constexpr int ATTACK_RANGE = 1;
 
-    static const char SYMBOL= 'W';
+    static const char SYMBOL1= 'W';
+    static const char SYMBOL2= 'w';
 
     bool shield;
 public:
@@ -23,7 +24,7 @@ public:
     //in simulation checks if this true and calls it to change it to false
     void takeDamage(int damage) override;
     void specialAbility();
-    char getSymbol() override;
+    char getSymbol(int num) override;
 
     void setAbility() override;
 

@@ -33,7 +33,7 @@ public:
     virtual int getAttackDam();
     int getMovementRange();
     int getAttackRange();
-    virtual char getSymbol();
+    virtual char getSymbol(int num);
 
     int getDamage();
     std::string getName();

@@ -29,6 +29,12 @@ int archer::getAttackDam() {
     return ATTACK_DAMAGE;
 }
 
-char archer::getSymbol() {
-    return SYMBOL;
+char archer::getSymbol(int num) {
+    if (num == 1) {
+        return SYMBOL1;
+    }
+    else if (num == 2) {
+        return SYMBOL2;
+    }
+
 }

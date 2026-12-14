@@ -286,6 +286,7 @@ void simulation::runGame() {
                             }
 
                             m->healCharacter(canHeal[choice-1]);
+                            std::cout<<canHeal[choice-1]->getName() << " was healed "<<std::endl;
                             turnDone = true;
                         }
                         else {
@@ -332,6 +333,7 @@ void simulation::runGame() {
                             }
 
                             m->healCharacter(canHeal[choice-1]);
+                            std::cout<<canHeal[choice-1]->getName() << " was healed "<<std::endl;
                             turnDone = true;
                         }
                         else {

@@ -56,7 +56,7 @@ void character::takeDamage(int damage) {
     health -= damage;
 }
 
-char character:: getSymbol() {
+char character:: getSymbol(int num) {
     return ' ';
 }
 
