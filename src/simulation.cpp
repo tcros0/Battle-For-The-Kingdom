@@ -196,7 +196,7 @@ void simulation::runGame() {
                             }
 
                             enemies[choice1-1] -> takeDamage(player1[choice-1]->getDamage());
-                            std::cout<<player1[choice-1]->getDamage() << " has been done to " << enemies[choice-1]->getName()<<std::endl;
+                            std::cout<<player1[choice-1]->getDamage() << " has been done to " << enemies[choice1-1]->getName()<<std::endl;
                         }
                     }
 
@@ -206,7 +206,7 @@ void simulation::runGame() {
 
                         if (enemies.size() == 1) {
                             enemies[0] -> takeDamage(player2[choice-1]->getDamage());
-                            std::cout<<player1[choice-1]->getDamage() << " has been done to " << enemies[0]->getName()<<std::endl;
+                            std::cout<<player2[choice-1]->getDamage() << " has been done to " << enemies[0]->getName()<<std::endl;
                         }
                         else {
                             std::cout<<"Which enemy would you like to attack:"<<std::endl;
@@ -226,7 +226,7 @@ void simulation::runGame() {
                                 }
                             }
                             enemies[choice1-1] -> takeDamage(player2[choice-1]->getDamage());
-                            std::cout<<player1[choice-1]->getDamage() << " has been done to " << enemies[choice-1]->getName()<<std::endl;
+                            std::cout<<player2[choice-1]->getDamage() << " has been done to " << enemies[choice1-1]->getName()<<std::endl;
                         }
                     }
 
