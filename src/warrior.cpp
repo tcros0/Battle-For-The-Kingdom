@@ -19,8 +19,14 @@ void warrior::takeDamage(int damage) {
     }
 }
 
-char warrior::getSymbol() {
-    return SYMBOL;
+char warrior::getSymbol(int num) {
+    if (num == 1) {
+        return SYMBOL1;
+    }
+    else if (num == 2) {
+        return SYMBOL2;
+    }
+
 }
 
 void warrior::Shield() {

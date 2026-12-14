@@ -15,8 +15,14 @@ void mage::setHeal() {
     }
 }
 
-char mage::getSymbol() {
-    return SYMBOL;
+char mage::getSymbol(int num) {
+    if (num == 1) {
+        return SYMBOL1;
+    }
+    else if (num == 2) {
+        return SYMBOL2;
+    }
+
 }
 
 void mage::healCharacter(character* character) {

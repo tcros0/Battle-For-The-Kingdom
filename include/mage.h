@@ -12,7 +12,8 @@ private:
     static constexpr int ATTACK_RANGE = 1;
     static constexpr int HEAL_RANGE = 2;
 
-    static const char SYMBOL= 'M';
+    static const char SYMBOL1= 'M';
+    static const char SYMBOL2= 'm';
 
     bool heal{};
     int healCount = 0;
@@ -23,7 +24,7 @@ public:
     ~mage();
 
     void setHeal();
-    char getSymbol() override;
+    char getSymbol(int num) override;
     void healCharacter(character* character);
 
     std::vector<character*> canHeal(const std::vector<std::unique_ptr<character>>& characters);

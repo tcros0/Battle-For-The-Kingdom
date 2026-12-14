@@ -16,7 +16,7 @@ void board:: initializeBoard(std::vector<std::unique_ptr<character>>& player1,st
             continue;
         }
         position pos = player1[i]->getPosition();
-        map[pos.getXPosition()][pos.getYPosition()] = player1[i]->getSymbol();
+        map[pos.getXPosition()][pos.getYPosition()] = player1[i]->getSymbol(1);
     }
 
     //initialize player 2 characters
@@ -25,7 +25,7 @@ void board:: initializeBoard(std::vector<std::unique_ptr<character>>& player1,st
             continue;
         }
         position pos = player2[i]->getPosition();
-        map[pos.getXPosition()][pos.getYPosition()] = player2[i]->getSymbol();
+        map[pos.getXPosition()][pos.getYPosition()] = player2[i]->getSymbol(2);
     }
 }
 
