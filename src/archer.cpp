@@ -17,13 +17,16 @@ void archer::setPowerShot() {
     }
 }
 
+void archer::setAbility() {
+    setPowerShot();
+}
+
 int archer::getAttackDam() {
     if (powerShot) {
         return 35;
     }
 
     return ATTACK_DAMAGE;
-
 }
 
 char archer::getSymbol() {

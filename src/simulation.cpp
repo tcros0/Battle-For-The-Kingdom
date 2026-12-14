@@ -51,10 +51,13 @@ void simulation::runGame() {
         std::cout<<std::endl<<std::endl;
 
         while (!turnDone) {
-            std::cout<<"Actions:\n1.Move a Fighter\n2.Attack\n3.Use Special Ability\nAction: ";
+            std::cout<<"Actions:\n1.Move a Fighter\n2.Attack\n3.Use Special Ability\n4.Use Inventory Item\nAction: ";
             std::cin >> choice;
 
             switch (choice) {
+
+//===================================================================================================================================
+
                 case 1: {
                     int pick{};
                     int x{};
@@ -62,7 +65,7 @@ void simulation::runGame() {
                     bool invalidPick = true;
                     bool invalidMove = true;
 
-                    std::cout<<"Select a fighter?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
+                    std::cout<<"Which character to move?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
 
                     //make sure the fighter choice is valid
                     while (invalidPick) {
@@ -117,17 +120,25 @@ void simulation::runGame() {
                         player2[pick-1]->setPosition(x-1,y-1);
                     }
 
+                    if (playersTurn == 1) {
+                        std::cout<<std::endl << player1[pick-1]->getName() << " has been moved!" << std::endl;
+                    }
+                    else {
+                        std::cout<<std::endl << player2[pick-1]->getName() << " has been moved!" << std::endl;
+
+                    }
+
                     turnDone = true;
 
                     break;
                 }
-
+//===================================================================================================================================
                 case 2: {
                     int choice = 0;
                     int choice1 = 0;
                     bool done1 = false;
 
-                    std::cout<<"Select a fighter?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
+                    std::cout<<"Which character to fight?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
 
                     while (!done1) {
                         std::cin>>choice;
@@ -164,6 +175,7 @@ void simulation::runGame() {
 
                         if (enemies.size() == 1) {
                             enemies[0] -> takeDamage(player1[choice-1]->getDamage());
+                            std::cout<<player1[choice-1]->getDamage() << " has been done to " << enemies[0]->getName()<<std::endl;
                         }
                         else {
                             std::cout<<"Which enemy would you like to attack:"<<std::endl;
@@ -184,6 +196,7 @@ void simulation::runGame() {
                             }
 
                             enemies[choice1-1] -> takeDamage(player1[choice-1]->getDamage());
+                            std::cout<<player1[choice-1]->getDamage() << " has been done to " << enemies[choice-1]->getName()<<std::endl;
                         }
                     }
 
@@ -193,6 +206,7 @@ void simulation::runGame() {
 
                         if (enemies.size() == 1) {
                             enemies[0] -> takeDamage(player2[choice-1]->getDamage());
+                            std::cout<<player1[choice-1]->getDamage() << " has been done to " << enemies[0]->getName()<<std::endl;
                         }
                         else {
                             std::cout<<"Which enemy would you like to attack:"<<std::endl;
@@ -212,6 +226,7 @@ void simulation::runGame() {
                                 }
                             }
                             enemies[choice1-1] -> takeDamage(player2[choice-1]->getDamage());
+                            std::cout<<player1[choice-1]->getDamage() << " has been done to " << enemies[choice-1]->getName()<<std::endl;
                         }
                     }
 
@@ -219,9 +234,117 @@ void simulation::runGame() {
 
                     break;
                 }
+//===================================================================================================================================
+                case 3: {
+                    bool done2 = false;
+                    std::cout<<"Which character to use Special Ability?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
 
-                case 3:
+                    while (!done2) {
+                        std::cin>>choice;
+                        if (choice<1 || choice>3) {
+                            std::cout<<"Invalid choice. Select 1-3." << std::endl;
+                        }
+                        else {
+                            done2 = true;
+                        }
+                    }
+
+                    //Player 1's special ability play
+                    if (playersTurn == 1) {
+                        if (choice == 1) {
+                            player1[0]->setAbility();
+                            std::cout<<"Ability was set!" << std::endl;
+                            turnDone = true;
+                        }
+                        else if (choice==2) {
+                            mage* m = dynamic_cast<mage*>(player1[1].get());
+                            std::vector<character*> canHeal = m->canHeal(player1);
+
+                            if (canHeal.empty()) {
+                                std::cout<<"No teammates to heal... press enter to continue"<<std::endl;
+                                std::cin.ignore();
+                                std::cin.get();
+                                break;
+                            }
+
+                            std::cout<<"Select a teammate to heal."<<std::endl;
+                            for (int i = 0; i < canHeal.size(); i++) {
+                                std::cout<<i+1<<" "<<canHeal[i]->getName()<<std::endl;
+                            }
+
+                            int choice = 0;
+                            bool pick = false;
+
+                            while (!pick) {
+                                std::cin>>choice;
+                                if (choice<1 || choice>canHeal.size()) {
+                                    std::cout<<"Invalid choice. Select 1-"<< canHeal.size()  << std::endl;
+                                }
+                                else {
+                                    pick = true;
+                                }
+                            }
+
+                            m->healCharacter(canHeal[choice-1]);
+                            turnDone = true;
+                        }
+                        else {
+                            player1[2]->setAbility();
+                            std::cout<<"Ability was set!" << std::endl;
+                            turnDone = true;
+                        }
+                    }
+
+                    //Player 2's special ability play
+                    else {
+                        if (choice == 1) {
+                            player2[0]->setAbility();
+                            std::cout<<"Ability was set!" << std::endl;
+                            turnDone = true;
+                        }
+                        else if (choice==2) {
+                            mage* m = dynamic_cast<mage*>(player2[1].get());
+                            std::vector<character*> canHeal = m->canHeal(player2);
+
+                            if (canHeal.empty()) {
+                                std::cout<<"No teammates to heal... press enter to continue"<<std::endl;
+                                std::cin.ignore();
+                                std::cin.get();
+                                break;
+                            }
+
+                            std::cout<<"Select a teammate to heal."<<std::endl;
+                            for (int i = 0; i < canHeal.size(); i++) {
+                                std::cout<<i+1<<" "<<canHeal[i]->getName()<<std::endl;
+                            }
+
+                            int choice = 0;
+                            bool pick = false;
+
+                            while (!pick) {
+                                std::cin>>choice;
+                                if (choice<1 || choice>canHeal.size()) {
+                                    std::cout<<"Invalid choice. Select 1-"<< canHeal.size()  << std::endl;
+                                }
+                                else {
+                                    pick = true;
+                                }
+                            }
+
+                            m->healCharacter(canHeal[choice-1]);
+                            turnDone = true;
+                        }
+                        else {
+                            player2[2]->setAbility();
+                            std::cout<<"Ability was set!" << std::endl;
+                            turnDone = true;
+                        }
+                    }
+
                     break;
+                }
+//===================================================================================================================================
+
 
                 default:
                     break;
@@ -249,8 +372,6 @@ void simulation::runGame() {
         }
 
     }
-
-
 }
 
 
