@@ -1,10 +1,6 @@
 #include "../include/simulation.h"
-#include "character.h"
-#include "board.h"
-#include "warrior.h"
-#include <mage.h>
-#include <archer.h>
-#include <iostream>
+#include <cstdlib>
+
 
 simulation::simulation() {}
 simulation::~simulation() {}
@@ -37,12 +33,16 @@ void simulation::runGame() {
     board.initializeBoard(player1, player2);
 
     bool done = false;
+    bool turnDone = false;
+
+    int playersTurn = 1;
 
     while (!done) {
+        turnDone = false;
         board.initializeBoard(player1, player2);
 
         system("clear");
-        std::cout<<"Battle for the Kingdom\nPlayer 1's turn..." <<  std::endl;
+        std::cout<<"Battle for the Kingdom\nPlayer "<< playersTurn<< "'s turn..." <<  std::endl;
 
         int choice{};
 
@@ -50,53 +50,234 @@ void simulation::runGame() {
 
         std::cout<<std::endl<<std::endl;
 
-        std::cout<<"Actions:\n1.Move a Fighter\n2.Attack\n3.Use Special Ability\nAction: ";
-        std::cin >> choice;
+        while (!turnDone) {
+            std::cout<<"Actions:\n1.Move a Fighter\n2.Attack\n3.Use Special Ability\nAction: ";
+            std::cin >> choice;
 
-        switch (choice) {
-            case 1: {
-                int pick{};
-                int x{};
-                int y{};
-                bool outOfBounds = true;
+            switch (choice) {
+                case 1: {
+                    int pick{};
+                    int x{};
+                    int y{};
+                    bool invalidPick = true;
+                    bool invalidMove = true;
 
-                std::cout<<"Which fighter?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
-                
-                std::cin>>pick;
+                    std::cout<<"Select a fighter?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
 
-                while (outOfBounds) {
-                    std::cout<<"Enter x coordinate: ";
-                    std::cin>>x;
-                    std::cout<<"Enter y coordinate: ";
-                    std::cin>>y;
-
-                    outOfBounds = !(board.isInBoard(x-1, y-1));
-                    if (outOfBounds) {
-                        std::cout<<"Entered coordinates are out of bounds. Enter a number between 1-8";
+                    //make sure the fighter choice is valid
+                    while (invalidPick) {
+                        std::cin>>pick;
+                        if (pick<1 || pick>3) {
+                            std::cout<<"Invalid choice. Select 1-3." << std::endl;
+                        }
+                        else {
+                            invalidPick = false;
+                        }
                     }
+
+                    //get the selected fighter's current position and movement range
+                    position currentPos;
+                    int moveRange{};
+                    if (playersTurn == 1) {
+                        currentPos = player1[pick-1]->getPosition();
+                        moveRange = player1[pick-1]->getMovementRange();
+                    }
+                    else {
+                        currentPos = player2[pick-1]->getPosition();
+                        moveRange = player2[pick-1]->getMovementRange();
+                    }
+
+                    //keep asking until the move is on the board, the space is empty, and it is within range
+                    while (invalidMove) {
+                        std::cout<<"Enter x coordinate: ";
+                        std::cin>>x;
+                        std::cout<<"Enter y coordinate: ";
+                        std::cin>>y;
+
+                        int distance = abs((x-1) - currentPos.getXPosition()) + abs((y-1) - currentPos.getYPosition());
+
+                        if (!board.isInBoard(x-1, y-1)) {
+                            std::cout<<"Entered coordinates are out of bounds. Enter a number between 1-8" << std::endl;
+                        }
+                        else if (board.isOccupied(position(x-1, y-1))) {
+                            std::cout<<"That space is occupied. Choose another space." << std::endl;
+                        }
+                        else if (distance > moveRange) {
+                            std::cout<<"Too far! This fighter can only move "<< moveRange <<" spaces." << std::endl;
+                        }
+                        else {
+                            invalidMove = false;
+                        }
+                    }
+
+                    if (playersTurn == 1) {
+                        player1[pick-1]->setPosition(x-1,y-1);
+                    }
+                    else {
+                        player2[pick-1]->setPosition(x-1,y-1);
+                    }
+
+                    turnDone = true;
+
+                    break;
                 }
 
+                case 2: {
+                    int choice = 0;
+                    int choice1 = 0;
+                    bool done1 = false;
+
+                    std::cout<<"Select a fighter?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
+
+                    while (!done1) {
+                        std::cin>>choice;
+                        if (choice<1 || choice>3) {
+                            std::cout<<"Invalid choice. Select 1-3." << std::endl;
+                        }
+                        else {
+                            done1 = true;
+                        }
+                    }
 
 
-                player1[pick-1]->setPosition(x-1,y-1);
+                    if (playersTurn == 1) {
+                        if (!player1[choice-1] -> canAttack(player2)) {
+                            std::cout<<"No enemy in range... press enter to continue" << std::endl;
+                            std::cin.ignore();
+                            std::cin.get();
+                            break;
+                        }
+                    }
+                    else {
+                        if (!player2[choice-1] -> canAttack(player1)) {
+                            std::cout<<"No enemy in range... press enter to continue" << std::endl;
+                            std::cin.ignore();
+                            std::cin.get();
+                            break;
+                        }
+                    }
 
-                break;
+                    //Attack for player 1 and player 2
+                    //Player 1's attack
+                    if (playersTurn == 1) {
+                        std::vector<character*> enemies = player1[choice-1]->getEnemies(player2);
+
+                        if (enemies.size() == 1) {
+                            enemies[0] -> takeDamage(player1[choice-1]->getDamage());
+                        }
+                        else {
+                            std::cout<<"Which enemy would you like to attack:"<<std::endl;
+
+                            for (int i = 0; i < enemies.size(); i++) {
+                                std::cout<<i+1<<". " << enemies[i]->getName()<<std::endl;
+                            }
+
+                            done1 = false;
+                            while (!done1) {
+                                std::cin>>choice1;
+                                if (choice1<1 || choice1>enemies.size()) {
+                                    std::cout<<"Invalid choice. Select 1-"<< enemies.size()<<"." << std::endl;
+                                }
+                                else {
+                                    done1 = true;
+                                }
+                            }
+
+                            enemies[choice1-1] -> takeDamage(player1[choice-1]->getDamage());
+                        }
+                    }
+
+                    //PLayer 2's attack
+                    else {
+                        std::vector<character*> enemies = player2[choice-1]->getEnemies(player1);
+
+                        if (enemies.size() == 1) {
+                            enemies[0] -> takeDamage(player2[choice-1]->getDamage());
+                        }
+                        else {
+                            std::cout<<"Which enemy would you like to attack:"<<std::endl;
+
+                            for (int i = 0; i < enemies.size(); i++) {
+                                std::cout<<i+1<<". " << enemies[i]->getName()<<std::endl;
+                            }
+
+                            done1 = false;
+                            while (!done1) {
+                                std::cin>>choice1;
+                                if (choice1<1 || choice1>enemies.size()) {
+                                    std::cout<<"Invalid choice. Select 1-"<< enemies.size()<<"." << std::endl;
+                                }
+                                else {
+                                    done1 = true;
+                                }
+                            }
+                            enemies[choice1-1] -> takeDamage(player2[choice-1]->getDamage());
+                        }
+                    }
+
+                    turnDone = true;
+
+                    break;
+                }
+
+                case 3:
+                    break;
+
+                default:
+                    break;
+
             }
-
-            case 2:
-                break;
-
-            case 3:
-                break;
-
-            default:
-                break;
 
         }
 
+        int winner = checkWin(player1, player2);
 
+        if (winner == 1) {
+            done = true;
+            std::cout<<"Player 1 wins!"<<std::endl;
+        }
+        else if (winner == 2) {
+            done = true;
+            std::cout<<"Player 2 wins!"<<std::endl;
+        }
+
+        if (playersTurn == 1) {
+            playersTurn = 2;
+        }
+        else {
+            playersTurn =1;
+        }
 
     }
 
+
+}
+
+
+int simulation::checkWin(const std::vector<std::unique_ptr<character>>& player1, const std::vector<std::unique_ptr<character>>& player2) {
+
+    int count1 = 0;
+    int count2 = 0;
+
+    for (int i = 0; i < player1.size(); i++) {
+        if (player1[i] -> getHealth()<=0) {
+            count1++;
+        }
+    }
+    for (int i = 0; i < player2.size(); i++) {
+        if (player2[i] -> getHealth()<=0) {
+            count2++;
+        }
+    }
+
+    if (count1 == player1.size()) {
+        return 2;
+    }
+    else if (count2 == player2.size()) {
+        return 1;
+    }
+    else {
+        return 0;
+    }
 
 }

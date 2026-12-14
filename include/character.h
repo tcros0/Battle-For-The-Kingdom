@@ -4,6 +4,8 @@
 #include "position.h"
 #include <iostream>
 #include <iomanip>
+#include <vector>
+#include <memory>
 
 class character {
 protected:
@@ -33,6 +35,9 @@ public:
     int getAttackRange();
     virtual char getSymbol();
 
+    int getDamage();
+    std::string getName();
+
     position getPosition();
 
     virtual void takeDamage(int damage);
@@ -40,6 +45,10 @@ public:
     int getMaxHealth();
 
     void setPosition(int x, int y);
+
+    bool canAttack(const std::vector<std::unique_ptr<character>>& enemies);
+
+    std::vector<character*> getEnemies(const std::vector<std::unique_ptr<character>>& enemies);
 
 };
 

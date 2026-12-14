@@ -1,5 +1,6 @@
 #include "character.h"
 #include <random>
+#include <cstdlib>
 
 character::character() {
     charType = 0;
@@ -70,4 +71,49 @@ position character::getPosition(){
 void character::setPosition(int x, int y) {
     Position.setXPosition(x);
     Position.setYPosition(y);
+}
+
+//checks to see if at least one enemy is within range and is alive
+bool character::canAttack(const std::vector<std::unique_ptr<character>>& enemies) {
+    int x = Position.getXPosition();
+    int y = Position.getYPosition();
+
+    for (int i = 0; i < enemies.size(); i++) {
+        if (enemies[i]->getHealth() <= 0) {
+            continue;
+        }
+
+        if ((abs((enemies[i]->getPosition().getXPosition())-x) +abs((enemies[i]->getPosition().getYPosition())-y)) <= attackRange) {
+            return true;
+        }
+    }
+    return false;
+}
+
+std::vector<character*> character::getEnemies(const std::vector<std::unique_ptr<character>>& enemies) {
+
+    std::vector<character*> listEnemies;
+
+    int x = Position.getXPosition();
+    int y = Position.getYPosition();
+
+    for (int i = 0; i < enemies.size(); i++) {
+        if (enemies[i]->getHealth() <= 0) {
+            continue;
+        }
+
+        if ((abs((enemies[i]->getPosition().getXPosition())-x) +abs((enemies[i]->getPosition().getYPosition())-y)) <= attackRange) {
+            listEnemies.push_back(enemies[i].get());
+        }
+    }
+
+    return listEnemies;
+}
+
+int character::getDamage() {
+    return attackDam;
+}
+
+std::string character::getName() {
+    return name;
 }

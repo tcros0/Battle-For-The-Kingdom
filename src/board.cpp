@@ -12,12 +12,18 @@ void board:: initializeBoard(std::vector<std::unique_ptr<character>>& player1,st
 
     //initialize player 1 characters
     for (int i = 0; i <player1.size(); i++) {
+        if (player1[i]->getHealth() <= 0) {
+            continue;
+        }
         position pos = player1[i]->getPosition();
         map[pos.getXPosition()][pos.getYPosition()] = player1[i]->getSymbol();
     }
 
     //initialize player 2 characters
     for (int i = 0; i<player2.size(); i++) {
+        if (player2[i]->getHealth() <= 0) {
+            continue;
+        }
         position pos = player2[i]->getPosition();
         map[pos.getXPosition()][pos.getYPosition()] = player2[i]->getSymbol();
     }
