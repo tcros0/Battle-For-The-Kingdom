@@ -21,6 +21,8 @@ public:
     char getSymbol() override;
     ~archer();
 
+    void setAbility() override;
+
 };
 
 

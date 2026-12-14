@@ -25,6 +25,8 @@ public:
     void specialAbility();
     char getSymbol() override;
 
+    void setAbility() override;
+
 
 };
 

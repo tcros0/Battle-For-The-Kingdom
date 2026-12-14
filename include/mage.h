@@ -1,6 +1,8 @@
 #ifndef BATTLE_KINGDOM_PROJECT_MAGE_H
 #define BATTLE_KINGDOM_PROJECT_MAGE_H
 #include "character.h"
+#include <memory>
+#include <cstdlib>
 
 class mage: public character {
 private:
@@ -8,11 +10,13 @@ private:
     static constexpr int ATTACK_DAMAGE = 30;
     static constexpr int MOVEMENT_RANGE = 2;
     static constexpr int ATTACK_RANGE = 1;
+    static constexpr int HEAL_RANGE = 2;
 
     static const char SYMBOL= 'M';
 
     bool heal{};
     int healCount = 0;
+
 public:
     mage();
     mage(int Id, const position& Position);
@@ -20,7 +24,9 @@ public:
 
     void setHeal();
     char getSymbol() override;
-    void healCharacter(character& character);
+    void healCharacter(character* character);
+
+    std::vector<character*> canHeal(const std::vector<std::unique_ptr<character>>& characters);
 };
 
 

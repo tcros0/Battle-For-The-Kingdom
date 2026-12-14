@@ -32,4 +32,9 @@ void warrior::Shield() {
     }
 }
 
+
+void warrior::setAbility() {
+    Shield();
+}
+
 warrior::~warrior() {}

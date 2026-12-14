@@ -41,14 +41,13 @@ public:
     position getPosition();
 
     virtual void takeDamage(int damage);
-
     int getMaxHealth();
-
     void setPosition(int x, int y);
-
     bool canAttack(const std::vector<std::unique_ptr<character>>& enemies);
 
     std::vector<character*> getEnemies(const std::vector<std::unique_ptr<character>>& enemies);
+
+    void virtual setAbility();
 
 };
 
