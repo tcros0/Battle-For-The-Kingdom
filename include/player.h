@@ -3,7 +3,7 @@
 
 #include <vector>
 #include <memory>
-#include "Character.h"
+#include "character.h"
 
 class Player {
 private:
@@ -12,7 +12,7 @@ private:
 
 public:
     Player(int id);
-    
+
     void addCharacter(std::shared_ptr<character> character);
 
     int getPlayerId() const;
