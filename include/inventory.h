@@ -5,7 +5,7 @@
 #include <memory>
 #include "Item.h"
 
-class Character;
+class character;
 
 class Inventory {
 private:
@@ -25,7 +25,7 @@ public:
 
     bool transferItem(Inventory& target, int index);
 
-    bool useItem(int index, Character& target);
+    bool useItem(int index, character& target);
 };
 
 #endif
