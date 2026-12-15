@@ -1,6 +1,7 @@
 #include "../include/simulation.h"
 #include <cstdlib>
-
+#include "../include/HealthPotion.h"
+#include <limits>
 
 simulation::simulation() {}
 simulation::~simulation() {}
@@ -32,6 +33,19 @@ void simulation::runGame() {
 
     board.initializeBoard(player1, player2);
 
+    // Give each fighter one Health Potion
+for (auto& fighter : player1) {
+    fighter->getInventory().addItem(
+        std::make_shared<HealthPotion>()
+    );
+}
+
+for (auto& fighter : player2) {
+    fighter->getInventory().addItem(
+        std::make_shared<HealthPotion>()
+    );
+}
+
     bool done = false;
     bool turnDone = false;
 
@@ -52,7 +66,19 @@ void simulation::runGame() {
 
         while (!turnDone) {
             std::cout<<"Actions:\n1.Move a Fighter\n2.Attack\n3.Use Special Ability\n4.Use Inventory Item\nAction: ";
-            std::cin >> choice;
+           if (!(std::cin >> choice)) {
+    if (std::cin.eof()) {
+        return;
+    }
+
+    std::cin.clear();
+    std::cin.ignore(
+        std::numeric_limits<std::streamsize>::max(), '\n'
+    );
+
+    std::cout << "Invalid input. Enter a number.\n";
+    continue;
+}
 
             switch (choice) {
 
@@ -68,15 +94,36 @@ void simulation::runGame() {
                     std::cout<<"Which character to move?\n1.Warrior\n2.Mage\n3.Archer\nFighter: ";
 
                     //make sure the fighter choice is valid
-                    while (invalidPick) {
-                        std::cin>>pick;
-                        if (pick<1 || pick>3) {
-                            std::cout<<"Invalid choice. Select 1-3." << std::endl;
-                        }
-                        else {
-                            invalidPick = false;
-                        }
-                    }
+                while (invalidPick) {
+    if (!(std::cin >> pick)) {
+        if (std::cin.eof()) {
+            return;
+        }
+
+        std::cin.clear();
+        std::cin.ignore(
+            std::numeric_limits<std::streamsize>::max(), '\n'
+        );
+
+        std::cout << "Invalid input. Enter a number.\n";
+        continue;
+    }
+
+    if (pick < 1 || pick > 3) {
+        std::cout << "Invalid choice. Select 1-3."
+                  << std::endl;
+    }
+    else {
+        invalidPick = false;
+    }
+}
+                    auto& currentPlayer =
+    (playersTurn == 1) ? player1 : player2;
+
+if (currentPlayer[pick - 1]->getHealth() <= 0) {
+    std::cout << "This character is defeated.\n";
+    break;
+}
 
                     //get the selected fighter's current position and movement range
                     position currentPos;
@@ -149,6 +196,13 @@ void simulation::runGame() {
                             done1 = true;
                         }
                     }
+                    auto& currentPlayer =
+          (playersTurn == 1) ? player1 : player2;
+
+if (currentPlayer[choice - 1]->getHealth() <= 0) {
+    std::cout << "This character is defeated.\n";
+    break;
+}
 
 
                     if (playersTurn == 1) {
@@ -248,6 +302,13 @@ void simulation::runGame() {
                             done2 = true;
                         }
                     }
+                    auto& currentPlayer =
+    (playersTurn == 1) ? player1 : player2;
+
+if (currentPlayer[choice - 1]->getHealth() <= 0) {
+    std::cout << "This character is defeated.\n";
+    break;
+}
 
                     //Player 1's special ability play
                     if (playersTurn == 1) {
@@ -347,9 +408,121 @@ void simulation::runGame() {
                 }
 //===================================================================================================================================
 
+case 4: {
+    auto& currentPlayer =
+        (playersTurn == 1) ? player1 : player2;
 
-                default:
-                    break;
+    int fighterChoice{};
+
+    std::cout << "Which character will use an item?\n";
+
+    for (int i = 0;
+         i < static_cast<int>(currentPlayer.size()); i++) {
+
+        std::cout << i + 1 << ". "
+                  << currentPlayer[i]->getName()
+                  << " (HP: "
+                  << currentPlayer[i]->getHealth()
+                  << "/"
+                  << currentPlayer[i]->getMaxHealth()
+                  << ")\n";
+    }
+
+    std::cout << "Fighter: ";
+
+    if (!(std::cin >> fighterChoice)) {
+        if (std::cin.eof()) {
+            return;
+        }
+
+        std::cin.clear();
+        std::cin.ignore(
+            std::numeric_limits<std::streamsize>::max(),
+            '\n'
+        );
+
+        std::cout << "Invalid input.\n";
+        break;
+    }
+
+    if (fighterChoice < 1 ||
+        fighterChoice >
+        static_cast<int>(currentPlayer.size())) {
+
+        std::cout << "Invalid fighter choice.\n";
+        break;
+    }
+
+    character& fighter =
+        *currentPlayer[fighterChoice - 1];
+
+    if (fighter.getHealth() <= 0) {
+        std::cout << "This character is defeated.\n";
+        break;
+    }
+
+    Inventory& inventory = fighter.getInventory();
+
+    if (inventory.getItemCount() == 0) {
+        std::cout << "Inventory is empty.\n";
+        break;
+    }
+
+    std::cout << "\nAvailable items:\n";
+    inventory.displayItems();
+
+    int itemChoice{};
+
+    std::cout << "Select an item: ";
+
+    if (!(std::cin >> itemChoice)) {
+        if (std::cin.eof()) {
+            return;
+        }
+
+        std::cin.clear();
+        std::cin.ignore(
+            std::numeric_limits<std::streamsize>::max(),
+            '\n'
+        );
+
+        std::cout << "Invalid input.\n";
+        break;
+    }
+
+    if (itemChoice < 1 ||
+        itemChoice > inventory.getItemCount()) {
+
+        std::cout << "Invalid item choice.\n";
+        break;
+    }
+
+    if (inventory.useItem(itemChoice - 1, fighter)) {
+
+        std::cout << "Item used successfully!\n";
+
+        std::cout << fighter.getName()
+                  << "'s health: "
+                  << fighter.getHealth()
+                  << "/"
+                  << fighter.getMaxHealth()
+                  << std::endl;
+
+        turnDone = true;
+    }
+    else {
+        std::cout
+            << "This item cannot be used right now.\n";
+    }
+
+    break;
+}
+                
+                
+    default:
+    std::cout << "Invalid action. Select 1-4.\n";
+    break;  
+                    
 
             }
 
