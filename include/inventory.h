@@ -23,6 +23,8 @@ public:
 
     int getItemCount() const;
 
+    void displayItems() const;
+
     bool transferItem(Inventory& target, int index);
 
     bool useItem(int index, character& target);
