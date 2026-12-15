@@ -11,9 +11,12 @@ character::character() {
     movementRange = 0;
     attackRange = 0;
     maxHealth = 0;
-};
+}
 
-character::character(int charType, std::string name, int Id, int health, int attackDam, int movementRange, int attackRange, const position& Position) {
+character::character(int charType, std::string name, int Id,
+                     int health, int attackDam, int movementRange,
+                     int attackRange, const position& Position) {
+
     this->charType = charType;
     this->Id = Id;
     this->name = name;
@@ -23,7 +26,6 @@ character::character(int charType, std::string name, int Id, int health, int att
     this->attackRange = attackRange;
     this->Position = Position;
     this->maxHealth = health;
-
 }
 
 character::~character() {}
@@ -56,7 +58,7 @@ void character::takeDamage(int damage) {
     health -= damage;
 }
 
-char character:: getSymbol(int num) {
+char character::getSymbol(int num) {
     return ' ';
 }
 
@@ -64,7 +66,7 @@ int character::getMaxHealth() {
     return maxHealth;
 }
 
-position character::getPosition(){
+position character::getPosition() {
     return Position;
 }
 
@@ -73,36 +75,48 @@ void character::setPosition(int x, int y) {
     Position.setYPosition(y);
 }
 
-//checks to see if at least one enemy is within range and is alive
-bool character::canAttack(const std::vector<std::unique_ptr<character>>& enemies) {
+// Checks if at least one living enemy is within range
+bool character::canAttack(
+    const std::vector<std::unique_ptr<character>>& enemies
+) {
     int x = Position.getXPosition();
     int y = Position.getYPosition();
 
     for (int i = 0; i < enemies.size(); i++) {
+
         if (enemies[i]->getHealth() <= 0) {
             continue;
         }
 
-        if ((abs((enemies[i]->getPosition().getXPosition())-x) +abs((enemies[i]->getPosition().getYPosition())-y)) <= attackRange) {
+        if ((abs(enemies[i]->getPosition().getXPosition() - x)
+            + abs(enemies[i]->getPosition().getYPosition() - y))
+            <= attackRange) {
+
             return true;
         }
     }
+
     return false;
 }
 
-std::vector<character*> character::getEnemies(const std::vector<std::unique_ptr<character>>& enemies) {
-
+std::vector<character*> character::getEnemies(
+    const std::vector<std::unique_ptr<character>>& enemies
+) {
     std::vector<character*> listEnemies;
 
     int x = Position.getXPosition();
     int y = Position.getYPosition();
 
     for (int i = 0; i < enemies.size(); i++) {
+
         if (enemies[i]->getHealth() <= 0) {
             continue;
         }
 
-        if ((abs((enemies[i]->getPosition().getXPosition())-x) +abs((enemies[i]->getPosition().getYPosition())-y)) <= attackRange) {
+        if ((abs(enemies[i]->getPosition().getXPosition() - x)
+            + abs(enemies[i]->getPosition().getYPosition() - y))
+            <= attackRange) {
+
             listEnemies.push_back(enemies[i].get());
         }
     }
@@ -116,4 +130,9 @@ int character::getDamage() {
 
 std::string character::getName() {
     return name;
+}
+
+// Return the character's inventory
+Inventory& character::getInventory() {
+    return inventory;
 }
