@@ -41,7 +41,7 @@ bool Inventory::transferItem(Inventory& target, int index) {
     return removeItem(index);
 }
 
-bool Inventory::useItem(int index, Character& target) {
+bool Inventory::useItem(int index, character& target) {
     if (index < 0 || index >= getItemCount()) {
         return false;
     }
