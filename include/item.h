@@ -4,7 +4,7 @@
 
 #include <string>
 
-class Character;
+class character;
 
 class Item
 {
@@ -18,8 +18,7 @@ public:
 
     std::string getName() const;
 
-    virtual bool use(Character& target) = 0;
+    virtual bool use(character& target) = 0;
 };
 
 #endif
-
