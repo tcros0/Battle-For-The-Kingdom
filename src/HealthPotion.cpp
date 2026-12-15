@@ -1,16 +1,16 @@
 
-
 #include "HealthPotion.h"
-#include "Character.h"
+#include "character.h"
+#include <algorithm>
 
 HealthPotion::HealthPotion()
     : Item("Health Potion")
 {
 }
 
-bool HealthPotion::use(Character& target)
+bool HealthPotion::use(character& target)
 {
-    if (!target.isAlive())
+    if (target.getHealth() <= 0)
     {
         return false;
     }
@@ -20,7 +20,12 @@ bool HealthPotion::use(Character& target)
         return false;
     }
 
-    target.heal(healAmount);
+    int newHealth = std::min(
+        target.getHealth() + healAmount,
+        target.getMaxHealth()
+    );
+
+    target.setHealth(newHealth);
 
     return true;
 }
